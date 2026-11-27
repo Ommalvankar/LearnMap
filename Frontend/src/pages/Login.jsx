@@ -10,35 +10,35 @@ function Login() {
   const [showPassword, setShowPassword] = useState(false);
 
   const handleLogin = (e) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  if (!email || !password) {
-    alert("Please enter email and password.");
-    return;
-  }
+    if (!email || !password) {
+      alert("Please enter email and password.");
+      return;
+    }
 
-  const savedAccount = localStorage.getItem("studentAccount");
+    const savedAccount = localStorage.getItem("studentAccount");
 
-  if (!savedAccount) {
-    alert("No account found. Please register first.");
-    return;
-  }
+    if (!savedAccount) {
+      alert("No account found. Please register first.");
+      return;
+    }
 
-  const student = JSON.parse(savedAccount);
+    const student = JSON.parse(savedAccount);
 
-  if (
-    email === student.email &&
-    password === student.password
-  ) {
-    localStorage.setItem("isLoggedIn", "true");
+    if (
+      email === student.email &&
+      password === student.password
+    ) {
+      localStorage.setItem("isLoggedIn", "true");
 
-    alert("Login successful!");
+      alert("Login successful!");
 
-    navigate("/dashboard");
-  } else {
-    alert("Invalid email or password.");
-  }
-
+      // Go to Home page after successful login
+      navigate("/");
+    } else {
+      alert("Invalid email or password.");
+    }
   };
 
   return (
@@ -79,20 +79,26 @@ function Login() {
             <label>Password</label>
 
             <div className="password-input">
+
               <input
                 type={showPassword ? "text" : "password"}
                 placeholder="Enter your password"
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={(e) =>
+                  setPassword(e.target.value)
+                }
               />
 
               <button
                 type="button"
                 className="eye-btn"
-                onClick={() => setShowPassword(!showPassword)}
+                onClick={() =>
+                  setShowPassword(!showPassword)
+                }
               >
                 {showPassword ? "🙈" : "👁️"}
               </button>
+
             </div>
           </div>
 

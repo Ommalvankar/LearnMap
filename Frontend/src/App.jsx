@@ -9,6 +9,7 @@ import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import About from "./pages/About";
 import Chapters from "./pages/Chapters";
+import Subjects from "./components/Subjects";
 
 import "./App.css";
 
@@ -47,6 +48,7 @@ function App() {
         {/* About Page */}
         <Route path="/about" element={<About />} />
 
+        <Route path="/subjects" element={<Subjects />} />
       </Routes>
     </BrowserRouter>
   );

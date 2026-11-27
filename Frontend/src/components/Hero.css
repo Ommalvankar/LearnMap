@@ -1,3 +1,7 @@
+/* =========================
+   HERO SECTION
+========================= */
+
 .hero {
   width: 100%;
   min-height: 470px;
@@ -13,6 +17,7 @@
   box-sizing: border-box;
 }
 
+
 /* =========================
    HERO CONTENT
 ========================= */
@@ -21,13 +26,26 @@
   max-width: 560px;
 }
 
+
+/* =========================
+   HERO SUBTITLE
+========================= */
+
 .hero-subtitle {
   color: #4f46e5;
+
   font-size: 13px;
   font-weight: 700;
+
   letter-spacing: 3px;
-  margin-bottom: 15px;
+
+  margin: 0 0 15px;
 }
+
+
+/* =========================
+   HERO HEADING
+========================= */
 
 .hero h1 {
   margin: 0;
@@ -36,6 +54,7 @@
   line-height: 1.15;
 
   color: #222;
+
   font-weight: 800;
 }
 
@@ -43,37 +62,81 @@
   color: #4f46e5;
 }
 
+
+/* =========================
+   HERO TEXT
+========================= */
+
 .hero-text {
   margin-top: 20px;
 
   color: #666;
+
   font-size: 17px;
+
   line-height: 1.7;
 
   max-width: 500px;
 }
 
-.hero-btn {
-  margin-top: 28px;
 
-  padding: 14px 30px;
+/* =========================
+   START QUIZ BUTTON
+========================= */
+
+.hero-btn {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 30px;
+
+  padding: 14px 32px;
 
   border: none;
+  outline: none;
+
   border-radius: 30px;
 
   background: #4f46e5;
-  color: white;
+
+  color: #ffffff;
+
+  font-family: inherit;
 
   font-size: 16px;
   font-weight: 600;
 
   cursor: pointer;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  box-shadow: 0 6px 15px rgba(79, 70, 229, 0.2);
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .hero-btn:hover {
   background: #3730a3;
+
+  color: #ffffff;
+
   transform: translateY(-2px);
+
+  box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
 }
+
+.hero-btn:active {
+  transform: translateY(0);
+
+  box-shadow: 0 5px 10px rgba(79, 70, 229, 0.2);
+}
+
 
 /* =========================
    HERO ILLUSTRATION
@@ -88,7 +151,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
+
+  flex-shrink: 0;
 }
+
+
+/* =========================
+   HERO CIRCLE
+========================= */
 
 .hero-circle {
   width: 230px;
@@ -100,12 +170,17 @@
 
   border-radius: 50%;
 
-  background: white;
+  background: #ffffff;
 
   font-size: 110px;
 
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
 }
+
+
+/* =========================
+   FLOATING ITEMS
+========================= */
 
 .floating-item {
   position: absolute;
@@ -117,32 +192,98 @@
   align-items: center;
   justify-content: center;
 
-  background: white;
+  background: #ffffff;
 
   border-radius: 18px;
 
   font-size: 30px;
 
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+
+  transition: transform 0.3s ease;
 }
+
+.floating-item:hover {
+  transform: translateY(-4px);
+}
+
+
+/* =========================
+   FLOATING ITEM ONE
+========================= */
 
 .item-one {
   top: 30px;
   left: 20px;
 }
 
+
+/* =========================
+   FLOATING ITEM TWO
+========================= */
+
 .item-two {
   bottom: 35px;
   right: 20px;
 }
 
+
+/* =========================
+   FLOATING ITEM THREE
+========================= */
+
 .item-three {
   top: 70px;
   right: 0;
 }
-/* ================================
-   RESPONSIVE HERO
-================================ */
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1000px) {
+
+  .hero {
+    padding: 55px 6%;
+  }
+
+  .hero-content {
+    max-width: 500px;
+  }
+
+  .hero h1 {
+    font-size: 45px;
+  }
+
+  .hero-text {
+    font-size: 16px;
+  }
+
+  .hero-image {
+    width: 300px;
+    height: 300px;
+  }
+
+  .hero-circle {
+    width: 200px;
+    height: 200px;
+
+    font-size: 90px;
+  }
+
+  .floating-item {
+    width: 55px;
+    height: 55px;
+
+    font-size: 27px;
+  }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
 
 @media (max-width: 768px) {
 
@@ -162,21 +303,30 @@
 
   .hero-subtitle {
     font-size: 11px;
+
     letter-spacing: 2px;
+
+    margin-bottom: 15px;
   }
 
   .hero h1 {
     font-size: 38px;
+
+    line-height: 1.15;
   }
 
   .hero-text {
     font-size: 15px;
+
     margin-left: auto;
     margin-right: auto;
   }
 
   .hero-btn {
+    margin-top: 25px;
+
     padding: 12px 25px;
+
     font-size: 14px;
   }
 
@@ -199,5 +349,71 @@
     height: 50px;
 
     font-size: 24px;
+  }
+
+  .item-one {
+    top: 20px;
+    left: 10px;
+  }
+
+  .item-two {
+    bottom: 25px;
+    right: 10px;
+  }
+
+  .item-three {
+    top: 55px;
+    right: -5px;
+  }
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+  .hero {
+    padding: 40px 20px;
+  }
+
+  .hero-subtitle {
+    font-size: 10px;
+
+    letter-spacing: 1.8px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .hero-text {
+    font-size: 14px;
+  }
+
+  .hero-btn {
+    padding: 11px 23px;
+
+    font-size: 14px;
+  }
+
+  .hero-image {
+    width: 250px;
+    height: 250px;
+  }
+
+  .hero-circle {
+    width: 170px;
+    height: 170px;
+
+    font-size: 75px;
+  }
+
+  .floating-item {
+    width: 45px;
+    height: 45px;
+
+    font-size: 21px;
   }
 }

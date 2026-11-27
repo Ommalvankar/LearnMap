@@ -1,336 +1,466 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Dashboard.css";
 
 function Dashboard() {
   const navigate = useNavigate();
 
-  // ================= LOGIN PROTECTION =================
-
-  
-  // ================= LOGOUT =================
-
-  const handleLogout = () => {
-    // Remove login session
-    localStorage.removeItem("isLoggedIn");
-
-    // Go to login page
-    navigate("/login");
-  };
-
-  // ================= STUDENT DETAILS =================
-
-  const student = JSON.parse(
-    localStorage.getItem("studentAccount")
-  );
-
-  const studentName = student?.name || "Student";
-
-  // ================= QUIZ RESULTS =================
-
-  const quizResults =
-    JSON.parse(localStorage.getItem("quizResults")) || {};
-
-  // ================= SUBJECTS =================
-
   const subjects = [
     {
-      icon: "📖",
       name: "English",
-      path: "english"
+      key: "english",
+      icon: "📖",
     },
     {
-      icon: "📐",
       name: "Mathematics",
-      path: "mathematics"
+      key: "mathematics",
+      icon: "📐",
     },
     {
-      icon: "🔬",
       name: "Science",
-      path: "science"
+      key: "science",
+      icon: "🔬",
     },
     {
-      icon: "🌍",
       name: "Geography",
-      path: "geography"
+      key: "geography",
+      icon: "🌍",
     },
     {
-      icon: "🏛️",
       name: "History",
-      path: "history"
+      key: "history",
+      icon: "🏛️",
     },
     {
-      icon: "💻",
       name: "Computer Science",
-      path: "computer-science"
-    }
+      key: "computer-science",
+      icon: "💻",
+    },
   ];
 
-  // ================= COMPLETED QUIZZES =================
+  const TOTAL_CHAPTERS = 16;
 
-  const completedQuizzes =
-    Object.keys(quizResults).length;
+  const [quizResults, setQuizResults] = useState([]);
 
-  // ================= PAGE =================
+  // Load completed quiz results
+  const loadQuizResults = () => {
+    try {
+      const savedResults = JSON.parse(
+        localStorage.getItem("quizResults") || "[]"
+      );
+
+      if (Array.isArray(savedResults)) {
+        setQuizResults(savedResults);
+      } else {
+        setQuizResults([]);
+      }
+    } catch (error) {
+      console.log("Error loading quiz results:", error);
+      setQuizResults([]);
+    }
+  };
+
+  useEffect(() => {
+    loadQuizResults();
+
+    // Update dashboard when quiz is completed
+    window.addEventListener(
+      "quizResultsUpdated",
+      loadQuizResults
+    );
+
+    // Update when localStorage changes
+    window.addEventListener(
+      "storage",
+      loadQuizResults
+    );
+
+    // Reload when window gets focus
+    window.addEventListener(
+      "focus",
+      loadQuizResults
+    );
+
+    return () => {
+      window.removeEventListener(
+        "quizResultsUpdated",
+        loadQuizResults
+      );
+
+      window.removeEventListener(
+        "storage",
+        loadQuizResults
+      );
+
+      window.removeEventListener(
+        "focus",
+        loadQuizResults
+      );
+    };
+  }, []);
+
+  // Count completed chapters for a subject
+  const getCompletedCount = (subjectKey) => {
+    return quizResults.filter(
+      (result) =>
+        result.subjectKey === subjectKey
+    ).length;
+  };
+
+  // Calculate progress percentage
+  const getProgress = (subjectKey) => {
+    const completed =
+      getCompletedCount(subjectKey);
+
+    return Math.min(
+      Math.round(
+        (completed / TOTAL_CHAPTERS) * 100
+      ),
+      100
+    );
+  };
+
+  // Total completed chapters
+  const completedChapters =
+    quizResults.length;
+
+  // Latest 3 quizzes
+  const recentQuizzes = [
+    ...quizResults,
+  ]
+    .reverse()
+    .slice(0, 3);
+
+  const studentName =
+    JSON.parse(
+      localStorage.getItem("studentAccount") || "{}"
+    ).name || "Student";
 
   return (
     <div className="dashboard-page">
 
-      {/* ==================================================
-          HEADER
-      ================================================== */}
+      {/* HEADER */}
+      <header className="dashboard-header">
 
-      <div className="dashboard-header">
+        <div
+          className="dashboard-logo"
+          onClick={() => navigate("/")}
+        >
+          LEARN MAP
+        </div>
 
-        {/* WELCOME MESSAGE */}
+        <div className="dashboard-header-right">
+          <button
+            className="home-btn"
+            onClick={() => navigate("/")}
+          >
+            Home
+          </button>
 
-        <div>
+          <button
+            className="logout-btn"
+            onClick={() => {
+              localStorage.removeItem("isLoggedIn");
+              navigate("/login");
+            }}
+          >
+            Logout
+          </button>
+        </div>
 
-          <p className="dashboard-small-title">
-            LEARN MAP
+      </header>
+
+      {/* MAIN CONTENT */}
+      <main className="dashboard-content">
+
+        {/* WELCOME */}
+        <section className="welcome-section">
+
+          <p className="welcome-small">
+            WELCOME BACK
           </p>
 
           <h1>
-            Welcome, {studentName}! 👋
+            Good Morning, {studentName} 👋
           </h1>
 
           <p>
             Ready to continue your learning journey?
           </p>
 
-        </div>
+        </section>
 
-
-        {/* HEADER BUTTONS */}
-
-        <div className="dashboard-buttons">
-
-          {/* HOME */}
-
-          <button
-            className="dashboard-home-btn"
-            onClick={() => navigate("/")}
-          >
-            Home
-          </button>
-
-
-          {/* LOGOUT */}
-
-          <button
-            className="dashboard-logout-btn"
-            onClick={handleLogout}
-          >
-            Logout
-          </button>
-
-        </div>
-
-      </div>
-
-
-      {/* ==================================================
-          DASHBOARD CONTAINER
-      ================================================== */}
-
-      <div className="dashboard-container">
-
-
-        {/* ==================================================
-            STAT CARDS
-        ================================================== */}
-
-        <div className="dashboard-stats">
-
-
-          {/* SUBJECTS */}
+        {/* STAT CARDS */}
+        <section className="stats-grid">
 
           <div className="stat-card">
-
             <div className="stat-icon">
               📚
             </div>
 
             <div>
-
-              <h2>
-                6
-              </h2>
-
-              <p>
-                Subjects
-              </p>
-
+              <h2>{subjects.length}</h2>
+              <p>Subjects</p>
             </div>
-
           </div>
 
-
-          {/* AVAILABLE QUIZZES */}
-
           <div className="stat-card">
-
             <div className="stat-icon">
               📝
             </div>
 
             <div>
-
               <h2>
-                6
+                {subjects.length *
+                  TOTAL_CHAPTERS}
               </h2>
-
-              <p>
-                Available Quizzes
-              </p>
-
+              <p>Available Quizzes</p>
             </div>
-
           </div>
 
-
-          {/* COMPLETED QUIZZES */}
-
           <div className="stat-card">
-
             <div className="stat-icon">
               🏆
             </div>
 
             <div>
+              <h2>{completedChapters}</h2>
+              <p>Completed</p>
+            </div>
+          </div>
 
-              <h2>
-                {completedQuizzes}
-              </h2>
+        </section>
 
-              <p>
-                Quizzes Completed
+        {/* LEARNING PROGRESS */}
+        <section className="learning-section">
+
+          <div className="section-heading">
+            <div>
+              <p className="section-label">
+                YOUR LEARNING
               </p>
 
+              <h2>
+                Subject Progress
+              </h2>
             </div>
-
           </div>
 
-        </div>
-
-
-        {/* ==================================================
-            PROGRESS SECTION
-        ================================================== */}
-
-        <section className="progress-section">
-
-
-          {/* SECTION HEADING */}
-
-          <div className="dashboard-section-heading">
-
-            <p>
-              YOUR PROGRESS
-            </p>
-
-            <h2>
-              Quiz Results
-            </h2>
-
-            <span>
-              Track your performance in each subject.
-            </span>
-
-          </div>
-
-
-          {/* ==================================================
-              PROGRESS LIST
-          ================================================== */}
-
-          <div className="progress-list">
+          <div className="subjects-progress">
 
             {subjects.map((subject) => {
+              const completed =
+                getCompletedCount(
+                  subject.key
+                );
 
-              const result =
-                quizResults[
-                  `${subject.name} Quiz`
-                ];
+              const progress =
+                getProgress(
+                  subject.key
+                );
 
               return (
-
                 <div
-                  className="progress-card"
-                  key={subject.name}
+                  className="subject-progress-card"
+                  key={subject.key}
                 >
 
+                  <div className="subject-top">
 
-                  {/* SUBJECT */}
+                    <div className="subject-info">
 
-                  <div className="progress-subject">
+                      <div className="subject-icon">
+                        {subject.icon}
+                      </div>
 
-                    <div className="progress-icon">
-                      {subject.icon}
-                    </div>
+                      <div>
+                        <h3>
+                          {subject.name}
+                        </h3>
 
-                    <div>
-
-                      <h3>
-                        {subject.name}
-                      </h3>
-
-                      <p>
-
-                        {result
-                          ? `${result.score} / ${result.total} correct`
-                          : "Not attempted yet"}
-
-                      </p>
+                        <p>
+                          {completed} /{" "}
+                          {TOTAL_CHAPTERS} chapters
+                          completed
+                        </p>
+                      </div>
 
                     </div>
 
-                  </div>
-
-
-                  {/* SCORE */}
-
-                  <div className="progress-score">
-
-                    {result ? (
-
-                      <>
-                        <strong>
-                          {result.percentage}%
-                        </strong>
-
-                        <span>
-                          Completed
-                        </span>
-                      </>
-
-                    ) : (
-
-                      <button
-                        onClick={() =>
-                          navigate(
-                            `/quiz/${subject.path}`
-                          )
-                        }
-                      >
-                        Start Quiz
-                      </button>
-
-                    )}
+                    <span className="progress-percent">
+                      {progress}%
+                    </span>
 
                   </div>
+
+                  <div className="progress-track">
+
+                    <div
+                      className="progress-fill"
+                      style={{
+                        width: `${progress}%`,
+                      }}
+                    ></div>
+
+                  </div>
+
+                  <button
+                    className="continue-btn"
+                    onClick={() =>
+                      navigate(
+                        `/chapters/${subject.key}`
+                      )
+                    }
+                  >
+                    {completed === 0
+                      ? "Start Learning"
+                      : completed ===
+                        TOTAL_CHAPTERS
+                      ? "Review Chapters"
+                      : "Continue Learning"}
+                  </button>
 
                 </div>
-
               );
-
             })}
 
           </div>
 
         </section>
 
-      </div>
+        {/* RECENT QUIZZES */}
+        <section className="recent-section">
+
+          <div className="section-heading">
+
+            <div>
+              <p className="section-label">
+                YOUR ACTIVITY
+              </p>
+
+              <h2>
+                Recent Quizzes
+              </h2>
+            </div>
+
+          </div>
+
+          {recentQuizzes.length === 0 ? (
+
+            <div className="empty-quizzes">
+
+              <div className="empty-icon">
+                📝
+              </div>
+
+              <h3>
+                No quizzes completed yet
+              </h3>
+
+              <p>
+                Complete your first chapter quiz
+                and your result will appear here.
+              </p>
+
+              <button
+                onClick={() =>
+                  navigate("/chapters/english")
+                }
+              >
+                Start a Quiz
+              </button>
+
+            </div>
+
+          ) : (
+
+            <div className="recent-quizzes-list">
+
+              {recentQuizzes.map(
+                (quiz, index) => (
+
+                  <div
+                    className="recent-quiz-card"
+                    key={`${quiz.subjectKey}-${quiz.chapterKey}-${index}`}
+                  >
+
+                    <div className="recent-quiz-icon">
+                      {subjects.find(
+                        (subject) =>
+                          subject.key ===
+                          quiz.subjectKey
+                      )?.icon || "📝"}
+                    </div>
+
+                    <div className="recent-quiz-info">
+
+                      <h3>
+                        {quiz.chapter}
+                      </h3>
+
+                      <p>
+                        {quiz.subject}
+                      </p>
+
+                    </div>
+
+                    <div className="recent-quiz-score">
+
+                      <strong>
+                        {quiz.percentage}%
+                      </strong>
+
+                      <span>
+                        {quiz.score} / {quiz.total}
+                      </span>
+
+                    </div>
+
+                  </div>
+
+                )
+              )}
+
+            </div>
+
+          )}
+
+        </section>
+
+      </main>
+
+      {/* BOTTOM NAVIGATION */}
+      <nav className="dashboard-bottom-nav">
+
+        <button
+          onClick={() => navigate("/")}
+        >
+          <span>⌂</span>
+          <small>Home</small>
+        </button>
+
+        <button
+          onClick={() =>
+            navigate("/chapters/english")
+          }
+        >
+          <span>📚</span>
+          <small>Subjects</small>
+        </button>
+
+        <button
+          onClick={() => navigate("/about")}
+        >
+          <span>ⓘ</span>
+          <small>About</small>
+        </button>
+
+        <button className="active">
+          <span>👤</span>
+          <small>Dashboard</small>
+        </button>
+
+      </nav>
 
     </div>
   );

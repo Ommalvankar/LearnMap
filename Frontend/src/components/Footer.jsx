@@ -22,7 +22,7 @@ function Footer() {
           <h3>Quick Links</h3>
 
           <a href="/">Home</a>
-          <a href="#subjects">Subjects</a>
+          <a href="/subjects">Subjects</a>
           <a href="/about">About</a>
         </div>
 
@@ -30,10 +30,10 @@ function Footer() {
         <div className="footer-section">
           <h3>Subjects</h3>
 
-          <a href="#subjects">English</a>
-          <a href="#subjects">Mathematics</a>
-          <a href="#subjects">Science</a>
-          <a href="#subjects">Computer Science</a>
+          <a href="/subjects/english">English</a>
+          <a href="/subjects/mathematics">Mathematics</a>
+          <a href="/subjects/science">Science</a>
+          <a href="/subjects/computer-science">Computer Science</a>
         </div>
 
       </div>

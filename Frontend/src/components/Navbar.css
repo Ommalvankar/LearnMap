@@ -135,3 +135,16 @@
 .dashboard-nav-btn:hover {
   color: #4f46e5;
 }
+.nav-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.nav-link-btn:hover {
+  color: #4f46e5;
+}

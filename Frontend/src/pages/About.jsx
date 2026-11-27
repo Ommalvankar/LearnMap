@@ -1,13 +1,10 @@
 import React from "react";
-import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import "./About.css";
 
 function About() {
   return (
     <div className="about-page">
-
-      <Navbar />
 
       <main>
         <section className="about-section">
